@@ -1,0 +1,6 @@
+Tahap,Jumlah Baris,Baris Dihapus,% Dihapus (Tahap Sblm),% Tersisa (dr Raw),Invoice Unik,Invoice Batal (C),Rasio Inv Batal (%),Pelanggan Unik,Keterangan
+0. Raw Combined (2009-2011),1067371,0,0.0,100.0,53628,8292,15.46,5942,Gabungan sheet Year 2009-2010 & Year 2010-2011
+1. Valid Customer ID,824364,243007,22.77,77.23,44876,7901,17.61,5942,"Hapus transaksi tanpa Customer ID (96,15% baris batal tetap terjaga)"
+2. Hapus Duplikat Identik,797885,26479,3.21,74.75,44876,7901,17.61,5942,Hapus duplikat & overlap 9 hari antar-sheet agar nilai (£) tidak ganda
+3. Filter StockCode Produk,794223,3662,0.46,74.41,43879,7282,16.6,5876,"Hapus kode non-barang (POST, M, D, C2, ADJUST, BANK CHARGES, TEST)"
+4. Validasi Harga & Kuantitas,794163,60,0.01,74.4,43876,7282,16.6,5875,Hapus Price <= 0 & verifikasi konsistensi tanda Quantity vs kode 'C'
