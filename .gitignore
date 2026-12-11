@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Temporary Office/Excel lock files
+~$*.xlsx
+~$*.docx
+~$*.pptx
+
+# Notebook & OS clutter
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
