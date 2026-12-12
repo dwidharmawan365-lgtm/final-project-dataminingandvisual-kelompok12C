@@ -1,0 +1,106 @@
+{
+    "project": "Online Retail Customer Cancellation Risk Prediction",
+    "model_name": "Logistic Regression",
+    "model_type": "Binary Classification",
+    "model_file": "outputs/models/best_model.joblib",
+    "target": "y_cancel",
+    "positive_class": 1,
+    "data_source": "data/clean/clean_online_retail.parquet",
+    "observation_windows": {
+        "train": {
+            "start": "2009-12-01",
+            "end_exclusive": "2010-12-01"
+        },
+        "out_of_time_test": {
+            "start": "2010-06-01",
+            "end_exclusive": "2011-06-01"
+        }
+    },
+    "target_windows": {
+        "train": {
+            "start": "2010-12-01",
+            "end_exclusive": "2011-06-01"
+        },
+        "out_of_time_test": {
+            "start": "2011-06-01",
+            "end_exclusive": "2011-12-01"
+        }
+    },
+    "validation": {
+        "strategy": "Shifted Customer-Level Time Window",
+        "cross_validation": "Stratified 5-Fold",
+        "threshold_tuning": "Train Window only",
+        "random_train_test_split": false,
+        "anti_survival_bias": true,
+        "future_features_used_as_predictors": false,
+        "model_selection_metric": "Best_CV_PR_AUC"
+    },
+    "features": [
+        "recency_days",
+        "tenure_days",
+        "normal_inv_cnt",
+        "gross_spend",
+        "avg_order_val",
+        "total_qty_normal",
+        "unique_products",
+        "avg_items_per_inv",
+        "past_cancel_cnt",
+        "past_cancel_rate",
+        "past_cancel_val",
+        "has_past_cancel",
+        "is_uk",
+        "peak_day_ratio",
+        "cancel_rate_3m",
+        "spend_volatility",
+        "avg_days_between_orders",
+        "purchase_frequency_3m",
+        "cancel_value_ratio"
+    ],
+    "best_parameters": "{'clf__C': np.float64(4.5705630998014515)}",
+    "classification": {
+        "threshold": 0.56,
+        "medium_risk_cutoff": 0.2194,
+        "high_value_q3_gbp": 1563.71,
+        "risk_categories": [
+            "Low",
+            "Medium",
+            "High"
+        ],
+        "risk_category_method": "Threshold-aligned: High >= optimal_threshold (konsisten 100% dengan predicted_cancel=1)"
+    },
+    "cross_validation_metrics": {
+        "best_cv_pr_auc": 0.5272
+    },
+    "out_of_time_test_metrics": {
+        "roc_auc": 0.8039,
+        "pr_auc": 0.5648,
+        "recall": 0.5238,
+        "precision": 0.5041,
+        "f1_score": 0.5137
+    },
+    "risk_scoring": {
+        "population": "Out-of-time test customer population (Jun–Nov 2011)",
+        "number_of_customers": 4344,
+        "predicted_cancel": 853,
+        "predicted_not_cancel": 3491,
+        "risk_category_distribution": {
+            "Medium": 1746,
+            "Low": 1745,
+            "High": 853
+        },
+        "intervention_quadrant_distribution": {
+            "Low Risk + Standard Value": 3055,
+            "High Risk + High Value": 650,
+            "Low Risk + High Value": 436,
+            "High Risk + Standard Value": 203
+        },
+        "mean_risk_probability": 0.3474,
+        "output_file": "data/clean/customer_risk_scores.csv"
+    },
+    "evaluation_only_columns": [
+        "y_cancel",
+        "future_cancel_inv",
+        "future_cancel_val"
+    ],
+    "created_at": "2026-12-12T14:16:39.855783+00:00"
+}
