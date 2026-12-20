@@ -1,11 +1,22 @@
 {
-    "project": "Online Retail Customer Cancellation Risk Prediction",
-    "model_name": "Logistic Regression",
-    "model_type": "Binary Classification",
+    "project": "Online Retail II Customer Cancellation Risk Prediction",
+    "model_name": "Random Forest",
+    "model_type": "RandomForestClassifier",
     "model_file": "outputs/models/best_model.joblib",
     "target": "y_cancel",
     "positive_class": 1,
     "data_source": "data/clean/clean_online_retail.parquet",
+    "validation": {
+        "outer_split": "Shifted Customer-Level Time Window (12m Obs -> 6m Tgt)",
+        "inner_validation": "Expanding Window Temporal Validation (3 Folds, < 2011-06-01, 6m Tgt)",
+        "random_kfold_used": false,
+        "test_set_snooping": false,
+        "anti_survival_bias": true,
+        "feature_annualization": true,
+        "avg_days_single_order_imputation": 365.0,
+        "model_selection_metric": "Mean Expanding-Window PR-AUC",
+        "threshold_selection_metric": "Pooled Expanding-Window F1-Score"
+    },
     "observation_windows": {
         "train": {
             "start": "2009-12-01",
@@ -26,15 +37,7 @@
             "end_exclusive": "2011-12-01"
         }
     },
-    "validation": {
-        "strategy": "Shifted Customer-Level Time Window",
-        "cross_validation": "Stratified 5-Fold",
-        "threshold_tuning": "Train Window only",
-        "random_train_test_split": false,
-        "anti_survival_bias": true,
-        "future_features_used_as_predictors": false,
-        "model_selection_metric": "Best_CV_PR_AUC"
-    },
+    "feature_scenario": "Lengkap (19 fitur)",
     "features": [
         "recency_days",
         "tenure_days",
@@ -56,51 +59,55 @@
         "purchase_frequency_3m",
         "cancel_value_ratio"
     ],
-    "best_parameters": "{'clf__C': np.float64(4.5705630998014515)}",
+    "number_of_features": 19,
+    "best_parameters": {
+        "class_weight": "balanced",
+        "max_depth": 5,
+        "max_features": "sqrt",
+        "min_samples_leaf": 25,
+        "n_estimators": 300
+    },
     "classification": {
-        "threshold": 0.56,
-        "medium_risk_cutoff": 0.2194,
-        "high_value_q3_gbp": 1563.71,
+        "threshold": 0.48,
+        "medium_risk_cutoff": 0.2895,
+        "high_value_q3_gbp": 1645.62,
         "risk_categories": [
             "Low",
             "Medium",
             "High"
-        ],
-        "risk_category_method": "Threshold-aligned: High >= optimal_threshold (konsisten 100% dengan predicted_cancel=1)"
+        ]
     },
-    "cross_validation_metrics": {
-        "best_cv_pr_auc": 0.5272
+    "expanding_validation_metrics": {
+        "best_exp_val_pr_auc": 0.5168,
+        "exp_val_roc_auc": 0.7613,
+        "exp_val_f1": 0.4981
     },
     "out_of_time_test_metrics": {
-        "roc_auc": 0.8039,
-        "pr_auc": 0.5648,
-        "recall": 0.5238,
-        "precision": 0.5041,
-        "f1_score": 0.5137
+        "accuracy": 0.8029,
+        "roc_auc": 0.8068,
+        "pr_auc": 0.563,
+        "precision": 0.4819,
+        "recall": 0.5676,
+        "f1_score": 0.5213
     },
     "risk_scoring": {
         "population": "Out-of-time test customer population (Jun–Nov 2011)",
         "number_of_customers": 4344,
-        "predicted_cancel": 853,
-        "predicted_not_cancel": 3491,
+        "predicted_cancel": 967,
+        "predicted_not_cancel": 3377,
         "risk_category_distribution": {
-            "Medium": 1746,
-            "Low": 1745,
-            "High": 853
+            "Low": 2205,
+            "Medium": 1172,
+            "High": 967
         },
         "intervention_quadrant_distribution": {
             "Low Risk + Standard Value": 3055,
-            "High Risk + High Value": 650,
-            "Low Risk + High Value": 436,
-            "High Risk + Standard Value": 203
+            "High Risk + High Value": 705,
+            "Low Risk + High Value": 322,
+            "High Risk + Standard Value": 262
         },
-        "mean_risk_probability": 0.3474,
+        "mean_risk_probability": 0.3445,
         "output_file": "data/clean/customer_risk_scores.csv"
     },
-    "evaluation_only_columns": [
-        "y_cancel",
-        "future_cancel_inv",
-        "future_cancel_val"
-    ],
-    "created_at": "2026-12-12T14:16:39.855783+00:00"
+    "created_at": "2026-12-20T02:53:56.683728+00:00"
 }

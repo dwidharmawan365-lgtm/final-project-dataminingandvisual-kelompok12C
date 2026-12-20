@@ -1,20 +1,20 @@
-Fitur,Mean_Abs_SHAP
-gross_spend,1.280926841656887
-past_cancel_cnt,0.769408554292838
-normal_inv_cnt,0.5398115073129746
-past_cancel_val,0.4261985604145042
-purchase_frequency_3m,0.3429875087162821
-total_qty_normal,0.29560637579024757
-recency_days,0.2762494785757144
-avg_order_val,0.25025722383261934
-past_cancel_rate,0.18435381000962867
-avg_items_per_inv,0.16002037372915953
-has_past_cancel,0.14614068088976268
-cancel_value_ratio,0.09039264392142633
-spend_volatility,0.08372292558216717
-peak_day_ratio,0.056664307820242905
-cancel_rate_3m,0.05033130620390667
-unique_products,0.04152448645803599
-tenure_days,0.03833025018494091
-avg_days_between_orders,0.016373914040734384
-is_uk,0.009606817094689133
+﻿Feature,Feature_Label,Mean_Abs_SHAP,Direction
+recency_days,Jarak hari dari transaksi terakhir,0.05394141525438228,↓ Turunkan risiko
+gross_spend,Total belanja kotor (12 bln),0.050281441942711856,↑ Naikkan risiko
+purchase_frequency_3m,Frekuensi pembelian 3 bulan terakhir,0.0352982379722391,↑ Naikkan risiko
+normal_inv_cnt,Frekuensi invoice normal,0.02347869885228682,↑ Naikkan risiko
+past_cancel_cnt,Frekuensi batal historis,0.022278292510908702,↑ Naikkan risiko
+past_cancel_rate,Rasio pembatalan historis,0.02106176711573793,↑ Naikkan risiko
+past_cancel_val,Nilai pembatalan historis (£),0.020437820927517763,↑ Naikkan risiko
+cancel_rate_3m,Rasio pembatalan 3 bulan terakhir,0.017116026214228152,↑ Naikkan risiko
+total_qty_normal,Total kuantitas pembelian normal,0.015812289388191368,↑ Naikkan risiko
+cancel_value_ratio,Rasio nilai pembatalan terhadap belanja,0.01488267617203746,↑ Naikkan risiko
+tenure_days,Lama rentang aktivitas pelanggan,0.013392297637896157,↑ Naikkan risiko
+avg_order_val,Rata-rata nilai pesanan (£),0.0119677165883943,↑ Naikkan risiko
+avg_days_between_orders,Rata-rata jeda hari antar pesanan,0.009881826413295026,↓ Turunkan risiko
+has_past_cancel,Pernah melakukan pembatalan,0.009261442674056802,↑ Naikkan risiko
+avg_items_per_inv,Rata-rata item per invoice,0.006905345423153995,↓ Turunkan risiko
+spend_volatility,Volatilitas nilai belanja,0.005372487685420826,↑ Naikkan risiko
+unique_products,Jumlah produk unik dibeli,0.004036506452754508,↑ Naikkan risiko
+peak_day_ratio,Proporsi transaksi Selasa/Kamis,0.003303967756993237,↑ Naikkan risiko
+is_uk,Pelanggan domestik UK,0.0003024615684586015,↓ Turunkan risiko
