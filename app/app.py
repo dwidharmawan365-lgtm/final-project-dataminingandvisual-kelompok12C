@@ -135,7 +135,7 @@ st.sidebar.divider()
 st.sidebar.info(
     f"**Model Aktif:** {metadata['model_name']}\n\n"
     f"• Fitur: {len(FEATURE_COLS)} (Skema 1 Anti-Leakage)\n"
-    f"• Best CV PR-AUC: {fmt_id(metadata['cross_validation_metrics']['best_cv_pr_auc'], 4)}\n"
+    f"• Best ExpVal PR-AUC: {fmt_id(metadata.get('expanding_validation_metrics', {}).get('best_exp_val_pr_auc', 0), 4)}\n"
     f"• Test PR-AUC: {fmt_id(metadata['out_of_time_test_metrics']['pr_auc'], 4)}\n"
     f"• Test ROC-AUC: {fmt_id(metadata['out_of_time_test_metrics']['roc_auc'], 4)}"
 )
